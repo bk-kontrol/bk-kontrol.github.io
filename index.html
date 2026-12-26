@@ -4,67 +4,193 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>БК-Контроль — Жалобы и рейтинг легальных букмекеров РФ</title>
+<meta name="description" content="Независимый портал жалоб игроков и народный рейтинг легальных букмекерских контор РФ (ЕЦУПИС). Подать жалобу на задержку выплаты, блокировку счёта или неверный расчёт ставки, шаблоны претензий.">
+<meta property="og:site_name" content="БК-Контроль">
+<meta property="og:title" content="Жалобы и рейтинг легальных букмекеров РФ">
+<meta property="og:description" content="Независимый арбитраж и народный рейтинг легальных БК России. Публикация жалоб, ответы представителей БК и готовые шаблоны претензий.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://spectacular-faloodeh-dcd196.netlify.app">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "БК-Контроль",
+  "alternateName": ["BK-Kontrol", "БК-Контроль ЕЦУПИС"],
+  "url": "https://spectacular-faloodeh-dcd196.netlify.app"
+}
+</script>
+
+<link rel="preconnect" href="https://googleapis.com">
+<link rel="preconnect" href="https://gstatic.com" crossorigin>
+<link href="https://googleapis.com" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#f1f5f9;color:#1e293b;line-height:1.5}
-header{background:#0f172a;color:#fff;padding:15px}
-.wrap{max-width:850px;margin:0 auto}
-.logo{font-size:20px;font-weight:bold}
-.sub{font-size:12px;color:#94a3b8;margin:4px 0 12px}
-nav{display:flex;gap:6px;flex-wrap:wrap}
-.tab-btn{background:#1e293b;color:#cbd5e1;border:1px solid #334155;padding:8px 11px;border-radius:6px;cursor:pointer;font-size:13px}
-.tab-btn.active{background:#2563eb;color:#fff;border-color:#2563eb;font-weight:bold}
-main{padding:16px 12px}
-.tab{display:none;background:#fff;padding:18px;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+:root{
+  --bg:#f1f5f9;
+  --surface:#ffffff;
+  --dark:#0b1120;
+  --dark-2:#1e293b;
+  --primary:#2563eb;
+  --primary-hover:#1d4ed8;
+  --success:#16a34a;
+  --danger:#dc2626;
+  --warning:#d97706;
+  --text:#0f172a;
+  --muted:#64748b;
+  --border:#e2e8f0;
+  --radius:14px;
+  --shadow:0 4px 24px rgba(15,23,42,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif}
+body{background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+
+header{background:radial-gradient(circle at top right,#1e3a8a 0%,#0b1120 75%);color:#fff;padding:24px 16px 20px;box-shadow:0 4px 20px rgba(0,0,0,.18)}
+.wrap{max-width:900px;margin:0 auto}
+.header-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.logo{font-size:24px;font-weight:800;letter-spacing:-0.6px;display:flex;align-items:center;gap:9px}
+.logo span{background:linear-gradient(135deg,#3b82f6,#2563eb);color:#fff;font-size:11px;padding:3px 9px;border-radius:6px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;box-shadow:0 2px 8px rgba(37,99,235,.4)}
+.user-pill{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:6px 13px;border-radius:999px;font-size:12.5px;font-weight:600;color:#f1f5f9;cursor:pointer;transition:all .2s}
+.user-pill:hover{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.35)}
+.sub{font-size:13.5px;color:#94a3b8;margin:5px 0 18px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tab-btn{background:rgba(255,255,255,.07);color:#cbd5e1;border:1px solid rgba(255,255,255,.1);padding:10px 6px;border-radius:10px;cursor:pointer;font-size:12.5px;font-weight:600;text-align:center;line-height:1.25;transition:all .2s ease;display:flex;align-items:center;justify-content:center}
+.tab-btn:hover{background:rgba(255,255,255,.15);color:#fff}
+.tab-btn.active{background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:0 4px 14px rgba(37,99,235,.42)}
+main{padding:24px 14px}
+.tab{display:none;background:var(--surface);padding:26px;border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--border);animation:fadeIn .22s ease}
 .tab.active{display:block}
-h1,h2{font-size:19px;margin-bottom:10px;color:#0f172a}
-p{margin-bottom:10px;font-size:14px}
-.notice{background:#eff6ff;border-left:4px solid #2563eb;padding:10px;font-size:13px;margin-bottom:14px}
-.stats-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;font-size:12px}
-.stat-pill{background:#e2e8f0;padding:5px 10px;border-radius:6px;font-weight:bold}
-.filters{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
-.filters select{flex:1;min-width:140px;padding:8px;border:1px solid #cbd5e1;border-radius:6px;font-size:13px}
-.fg{margin-bottom:12px}
-label{display:block;font-size:13px;font-weight:bold;margin-bottom:4px}
-input,select,textarea{width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:6px;font-size:14px}
-textarea{min-height:85px}
-.btn-go{background:#16a34a;color:#fff;border:none;padding:12px;border-radius:6px;font-size:15px;font-weight:bold;width:100%;cursor:pointer}
-.card{border:1px solid #cbd5e1;border-radius:8px;margin-bottom:16px;overflow:hidden;background:#fff}
-.c-top{background:#f8fafc;padding:10px 14px;border-bottom:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.c-meta{font-size:12px;color:#64748b;padding:6px 14px;background:#f8fafc;border-bottom:1px solid #f1f5f9}
-.c-body{padding:12px 14px;font-size:14px}
-.reply{margin-top:10px;padding:8px 10px;background:#eff6ff;border-left:3px solid #2563eb;font-size:13px}
-.badge{font-size:12px;padding:3px 8px;border-radius:4px;font-weight:bold}
-.ok{background:#dcfce7;color:#166534}
-.no{background:#fee2e2;color:#991b1b}
-.wait{background:#fef3c7;color:#92400e}
-.c-toggle{width:100%;text-align:left;background:#f1f5f9;border:none;border-top:1px solid #e2e8f0;padding:8px 14px;font-size:13px;font-weight:bold;color:#334155;cursor:pointer}
-.comments-box{display:none;background:#f8fafc;padding:10px 14px;border-top:1px solid #e2e8f0}
-.comment-item{background:#fff;border:1px solid #e2e8f0;padding:8px 10px;border-radius:6px;margin-bottom:6px;font-size:13px}
-.comment-meta{font-size:11px;color:#64748b;margin-bottom:3px}
-.c-form{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
-.c-form input{padding:7px;font-size:13px}
-.btn-sm{background:#334155;color:#fff;border:none;padding:7px 12px;border-radius:6px;font-size:12px;cursor:pointer}
-.admin-bar{background:#1e293b;padding:8px 12px;display:flex;gap:6px;flex-wrap:wrap}
-.btn-adm{border:none;padding:5px 9px;border-radius:4px;font-size:12px;cursor:pointer;font-weight:bold}
-.r-row{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-bottom:1px solid #e2e8f0;font-size:14px}
-.tpl{background:#f8fafc;border:1px dashed #94a3b8;padding:10px;font-size:13px;margin:8px 0;border-radius:6px;white-space:pre-line}
-.btn-cp{background:#2563eb;color:#fff;border:none;padding:7px 12px;border-radius:6px;font-size:13px;cursor:pointer}
-footer{text-align:center;padding:18px;font-size:12px;color:#64748b}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+
+h1,h2{font-size:21px;font-weight:800;margin-bottom:14px;color:var(--text);letter-spacing:-0.4px}
+p{margin-bottom:12px;font-size:14px;color:#334155}
+.notice{background:#eff6ff;border-left:4px solid var(--primary);padding:12px 15px;font-size:13px;margin-bottom:18px;border-radius:0 10px 10px 0;color:#1e3a8a}
+.disclaimer{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;padding:11px 13px;border-radius:10px;font-size:12.5px;margin-bottom:15px;line-height:1.45}
+
+.stats-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.stat-pill{background:#f8fafc;padding:7px 13px;border-radius:10px;font-size:12.5px;font-weight:700;border:1px solid var(--border);color:#334155}
+.filters{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap}
+.filters select{flex:1;min-width:160px;padding:10px 13px;border:1px solid #cbd5e1;border-radius:10px;font-size:13.5px;font-weight:500;background:#fff;cursor:pointer}
+
+.fg{margin-bottom:15px}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:var(--text)}
+.hint{font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.4;display:flex;align-items:center;gap:5px}
+input,select,textarea{width:100%;padding:11px 13px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px;transition:all .2s;background:#f8fafc}
+input[type="file"]{padding:9px;font-size:13px;background:#fff;cursor:pointer;flex:1}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--primary);background:#fff;box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+textarea{min-height:110px;resize:vertical}
+
+.file-row{display:flex;align-items:center;gap:8px}
+.file-clear-btn{display:none;flex-shrink:0;width:38px;height:38px;border-radius:10px;border:1px solid #fecaca;background:#fef2f2;color:#dc2626;font-size:18px;font-weight:700;cursor:pointer;align-items:center;justify-content:center;transition:all .15s}
+.file-clear-btn:hover{background:#fee2e2;transform:scale(1.03)}
+.shot-preview-wrap{display:none;position:relative;margin-top:10px;width:fit-content;max-width:100%}
+.shot-preview-img{max-width:220px;max-height:140px;border-radius:10px;border:1px solid var(--border);display:block;object-fit:cover}
+.shot-preview-x{position:absolute;top:-8px;right:-8px;width:24px;height:24px;border-radius:50%;background:#dc2626;color:#fff;border:2px solid #fff;font-size:14px;font-weight:800;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center}
+.shot-preview-x:hover{background:#b91c1c}
+
+.btn-go{background:var(--success);color:#fff;border:none;padding:13px;border-radius:10px;font-size:15px;font-weight:700;width:100%;cursor:pointer;transition:all .2s;box-shadow:0 4px 12px rgba(22,163,74,.25)}
+.btn-go:hover{background:#15803d;transform:translateY(-1px)}
+
+.empty-state{text-align:center;padding:36px 20px;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:var(--radius)}
+.empty-state-icon{font-size:34px;margin-bottom:8px}
+.empty-state h3{font-size:17px;font-weight:700;margin-bottom:6px;color:var(--text)}
+.empty-state p{font-size:13.5px;color:var(--muted);max-width:440px;margin:0 auto 16px}
+.card{border:1px solid var(--border);border-left:4px solid #cbd5e1;border-radius:var(--radius);margin-bottom:18px;overflow:hidden;background:#fff;transition:box-shadow .2s ease,border-color .3s ease}
+.card.st-ok{border-left-color:var(--success)}
+.card.st-no{border-left-color:var(--danger)}
+.card.st-wait{border-left-color:var(--warning)}
+.card.st-pend{border-left-color:#9333ea;background:#faf5ff}
+.card.highlight{box-shadow:0 0 0 3px rgba(37,99,235,.35);border-color:var(--primary)}
+.card:hover{box-shadow:0 6px 20px rgba(15,23,42,.08)}
+
+.c-top{background:#f8fafc;padding:13px 16px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.c-top-left,.c-top-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.c-top strong{font-size:15px;font-weight:700;color:var(--text)}
+.amount-tag{background:#e2e8f0;color:#1e293b;font-size:12px;font-weight:700;padding:3px 9px;border-radius:6px}
+.share-btn{background:#fff;border:1px solid #cbd5e1;color:#475569;font-size:11.5px;font-weight:600;padding:4px 9px;border-radius:7px;cursor:pointer;transition:all .15s}
+.share-btn:hover{background:#f1f5f9;color:var(--text);border-color:#94a3b8}
+.libel-btn{background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:7px;cursor:pointer;transition:all .15s}
+.libel-btn:hover{background:#fee2e2}
+
+.c-meta{font-size:12px;color:var(--muted);padding:7px 16px;background:#fcfdfe;border-bottom:1px solid #f1f5f9}
+.c-body{padding:15px 16px;font-size:14px;color:#1e293b;white-space:pre-line}
+
+.adm-secret{background:#fefce8;border:1px dashed #eab308;color:#854d0e;padding:8px 12px;border-radius:8px;font-size:12px;margin-bottom:12px}
+.libel-box{background:#fef2f2;border:1px solid #fca5a5;color:#991b1b;padding:9px 12px;border-radius:8px;font-size:12.5px;margin-bottom:12px}
+.pend-banner{background:#f3e8ff;border:1px solid #d8b4fe;color:#6b21a8;padding:8px 12px;border-radius:8px;font-size:12px;font-weight:600;margin-bottom:12px}
+.reply{margin-top:12px;padding:11px 14px;background:#eff6ff;border-left:4px solid var(--primary);border-radius:0 8px 8px 0;font-size:13px;color:#1e3a8a}
+
+.shot-box{margin-top:12px}
+.shot-img{max-width:100%;max-height:360px;border-radius:8px;border:1px solid var(--border);margin-top:8px;display:none;cursor:zoom-in}
+
+.badge{font-size:11px;padding:4px 10px;border-radius:20px;font-weight:700;text-transform:uppercase;letter-spacing:.3px;display:inline-flex;align-items:center;gap:4px}
+.ok{background:#dcfce7;color:#166534;border:1px solid #bbf7d0}
+.no{background:#fee2e2;color:#991b1b;border:1px solid #fecaca}
+.wait{background:#fef3c7;color:#92400e;border:1px solid #fde68a}
+.pend{background:#f3e8ff;color:#6b21a8;border:1px solid #d8b4fe}
+.neutral{background:#f1f5f9;color:#475569;border:1px solid #cbd5e1}
+
+.c-toggle{width:100%;text-align:left;background:#f8fafc;border:none;border-top:1px solid var(--border);padding:10px 16px;font-size:13px;font-weight:600;color:#475569;cursor:pointer;transition:background .15s;display:flex;justify-content:space-between;align-items:center}
+.c-toggle:hover{background:#f1f5f9;color:var(--text)}
+.comments-box{display:none;background:#f8fafc;padding:14px 16px;border-top:1px solid var(--border)}
+.comment-item{background:#fff;border:1px solid var(--border);padding:10px 12px;border-radius:8px;margin-bottom:8px;font-size:13px}
+.comment-meta{font-size:11px;color:var(--muted);margin-bottom:4px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.c-form{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.c-form input{padding:9px 11px;font-size:13px;background:#fff;flex:1;min-width:180px}
+.closed-note{margin-top:8px;padding:9px 12px;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:8px;font-size:12.5px;color:#475569;text-align:center;font-weight:500}
+.btn-sm{background:var(--dark-2);color:#fff;border:none;padding:9px 16px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;transition:background .2s}
+.btn-sm:hover{background:var(--dark)}
+
+.admin-bar{background:#0f172a;padding:9px 14px;display:flex;gap:6px;flex-wrap:wrap}
+.btn-adm{border:none;padding:5px 10px;border-radius:6px;font-size:11px;cursor:pointer;font-weight:700;transition:opacity .15s}
+.btn-adm:hover{opacity:.88}
+
+.r-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--border);font-size:14px;transition:background .15s}
+.r-row:last-child{border-bottom:none}
+.r-row:hover{background:#f8fafc}
+.r-info{flex:1}
+.r-bar{height:6px;background:#e2e8f0;border-radius:4px;overflow:hidden;margin-top:6px;max-width:220px}
+.r-bar-fill{height:100%;background:var(--success);border-radius:4px}
+
+.tpl{background:#f8fafc;border:1px dashed #94a3b8;padding:12px 14px;font-size:13px;margin:10px 0;border-radius:8px;white-space:pre-line;color:#334155}
+.tpl-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn-cp{background:var(--primary);color:#fff;border:none;padding:9px 15px;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;transition:background .2s}
+.btn-cp:hover{background:var(--primary-hover)}
+.btn-sec{background:#f1f5f9;color:var(--text);border:1px solid #cbd5e1;padding:8px 14px;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;text-decoration:none;display:inline-flex;align-items:center;gap:5px}
+.btn-sec:hover{background:#e2e8f0}
+
+.auth-switch{display:flex;gap:8px;margin-bottom:16px}
+.auth-tab{flex:1;padding:10px;border:1px solid #cbd5e1;background:#f8fafc;border-radius:9px;font-weight:600;font-size:13px;cursor:pointer}
+.auth-tab.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+
+.img-modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.88);z-index:1000;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+.img-modal img{max-width:96%;max-height:92vh;border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.img-modal-close{position:fixed;top:16px;right:20px;background:#fff;color:#0f172a;border:none;width:36px;height:36px;border-radius:50%;font-size:20px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+
+.scroll-top{display:none;position:fixed;right:18px;bottom:20px;width:44px;height:44px;border-radius:50%;background:var(--primary);color:#fff;border:none;font-size:18px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(37,99,235,.4);z-index:900;transition:background .2s,transform .2s}
+.scroll-top:hover{background:var(--primary-hover);transform:translateY(-2px)}
+
+footer{text-align:center;padding:24px 16px;font-size:12px;color:var(--muted)}
+.adm-trigger{cursor:pointer;opacity:.45;padding:2px 5px;user-select:none;transition:opacity .15s}
+.adm-trigger:hover{opacity:.9}
 </style>
 </head>
 <body>
 <header>
 <div class="wrap">
-<div class="logo">БК-Контроль</div>
-<div class="sub">Независимый арбитраж и рейтинг легальных букмекеров РФ (ЕЦУПИС)</div>
+<div class="header-top">
+  <div class="logo">БК-Контроль <span>ЕЦУПИС</span></div>
+  <div class="user-pill" id="headerUserPill" onclick="showTab(null,'t6')">👤 Войти / Регистрация</div>
+</div>
+<div class="sub">Независимый арбитраж и народный рейтинг легальных букмекеров РФ</div>
 <nav>
-<button class="tab-btn active" onclick="showTab(event,'t1')">Лента жалоб</button>
-<button class="tab-btn" onclick="showTab(event,'t2')">Подать жалобу</button>
-<button class="tab-btn" onclick="showTab(event,'t5')">Рейтинг БК</button>
-<button class="tab-btn" onclick="showTab(event,'t3')">Шаблоны</button>
-<button class="tab-btn" onclick="showTab(event,'t4')">Куда жаловаться</button>
+<button class="tab-btn active" id="nav-t1" onclick="showTab(event,'t1')">Лента жалоб</button>
+<button class="tab-btn" id="nav-t2" onclick="showTab(event,'t2')">Подать жалобу</button>
+<button class="tab-btn" id="nav-t5" onclick="showTab(event,'t5')">Рейтинг БК</button>
+<button class="tab-btn" id="nav-t3" onclick="showTab(event,'t3')">Шаблоны</button>
+<button class="tab-btn" id="nav-t4" onclick="showTab(event,'t4')">Другие жалобы</button>
+<button class="tab-btn" id="nav-t6" onclick="showTab(event,'t6')">Аккаунт</button>
 </nav>
+
 </div>
 </header>
 <main class="wrap">
@@ -74,97 +200,360 @@ footer{text-align:center;padding:18px;font-size:12px;color:#64748b}
 <div class="filters">
 <select id="fltBk" onchange="renderComplaints()">
 <option value="all">Все букмекеры (РФ)</option>
-<option>Фонбет</option><option>Винлайн</option><option>Пари (PARI)</option>
-<option>Бетбум</option><option>Лига Ставок</option><option>Мелбет</option>
-<option>Леон</option><option>Марафон</option><option>Олимпбет</option>
-<option>Тенниси</option><option>Балтбет</option><option>Зенит</option>
 </select>
 <select id="fltSt" onchange="renderComplaints()">
 <option value="all">Все статусы</option>
-<option value="ok">Решено</option>
+<option value="ok">Решено 🔒</option>
 <option value="wait">На проверке</option>
-<option value="no">Отказано</option>
+<option value="no">Отказано 🔒</option>
 </select>
 </div>
-<div id="complaintsList"><p>Загрузка жалоб из базы...</p></div>
+<div id="complaintsList"></div>
 </div>
 
 <div id="t2" class="tab">
 <h2>Оставить жалобу на букмекера</h2>
-<div class="notice">Принимаются жалобы только по <b>легальным БК РФ</b> (ЕЦУПИС). Ссылки и упоминание нелегальных площадок блокируются.</div>
-<form onsubmit="addComplaint(event)">
-<div class="fg"><label>Ваш ник (будет виден всем):</label><input type="text" id="fName" required placeholder="Например: Ivan_77"></div>
-<div class="fg"><label>Легальный букмекер РФ:</label>
-<select id="fBk" required>
-<option value="">-- Выберите БК --</option>
-<option>Фонбет</option><option>Винлайн</option><option>Пари (PARI)</option>
-<option>Бетбум</option><option>Лига Ставок</option><option>Мелбет</option>
-<option>Леон</option><option>Марафон</option><option>Олимпбет</option>
-<option>Тенниси</option><option>Балтбет</option><option>Зенит</option>
-</select></div>
-<div class="fg"><label>Сумма спора (руб.):</label><input type="number" id="fAmount" required placeholder="0"></div>
-<div class="fg"><label>Суть жалобы (без ссылок и мата):</label><textarea id="fText" required placeholder="Опишите ситуацию подробно..."></textarea></div>
-<button type="submit" class="btn-go" id="subBtn">Опубликовать жалобу</button>
-</form>
+<div class="notice">Принимаются жалобы только по <b>легальным БК РФ</b> (ЕЦУПИС). Все жалобы проходят проверку модератором перед публикацией.</div>
+<div id="complaintAuthWarn" style="display:none;background:#fefce8;border:1px solid #fde047;padding:14px;border-radius:10px;margin-bottom:16px">
+  <p style="margin-bottom:10px;color:#854d0e"><b>Для публикации жалобы необходимо войти или зарегистрироваться.</b></p>
+  <button type="button" class="btn-cp" onclick="showTab(null,'t6')">Перейти к регистрации / входу</button>
 </div>
-
+<div id="complaintBox">
+<div class="fg"><label>Вы публикуете от имени:</label><input type="text" id="fNameView" readonly style="background:#e2e8f0;font-weight:600;color:#334155"></div>
+<div class="fg"><label>Легальный букмекер РФ:</label>
+<select id="fBk" autocomplete="off">
+<option value="">-- Выберите БК --</option>
+</select></div>
+<div class="fg">
+<label>Номер купона или ID счёта в БК (обязательно):</label>
+<input type="text" id="fAccount" autocomplete="off" placeholder="Например: ID 4829104 или купон № 1029384">
+<div class="hint">🔒 Видно только администратору и представителю выбранной БК. Почту указывать не нужно.</div>
+</div>
+<div class="fg"><label>Сумма спора (руб.):</label><input type="text" inputmode="numeric" id="fAmount" autocomplete="off" placeholder="0"></div>
+<div class="fg"><label>Суть жалобы (опирайтесь на факты, без оскорблений):</label><textarea id="fText" autocomplete="off" placeholder="Например: Задержка выплаты по заявке №... от такого-то числа..."></textarea></div>
+<div class="fg">
+<label>Скриншот / доказательство (необязательно):</label>
+<div class="file-row">
+  <input type="file" id="fShot" accept="image/*" onchange="onShotSelect(this)">
+  <button type="button" class="file-clear-btn" id="clearShotBtn" title="Удалить скриншот" onclick="clearShot()">×</button>
+</div>
+<div class="shot-preview-wrap" id="shotPreviewWrap">
+  <img id="shotPreviewImg" class="shot-preview-img" src="" alt="Предпросмотр скриншота">
+  <button type="button" class="shot-preview-x" title="Удалить скриншот" onclick="clearShot()">×</button>
+</div>
+<div class="hint">Замажьте ФИО, номер телефона и карты перед загрузкой скриншота.</div>
+</div>
+<div class="disclaimer">⚠️ <b>Важно:</b> Не указывайте в тексте жалобы и на скриншотах свои ФИО, номер телефона, паспортные данные и личную почту.</div>
+<button type="button" class="btn-go" id="subBtn" onclick="addComplaint()">Отправить на модерацию</button>
+</div>
+</div>
 <div id="t5" class="tab">
 <h2>Народный рейтинг легальных БК</h2>
-<p>Формируется автоматически на основе жалоб и решённых споров на сайте.</p>
-<div class="card" id="ratingBox"><p style="padding:14px">Подсчёт статистики...</p></div>
+<p>Формируется автоматически на основе опубликованных жалоб и решённых споров на сайте.</p>
+<div class="card" id="ratingBox"></div>
 </div>
 
 <div id="t3" class="tab">
-<h2>Шаблоны обращений в БК</h2>
+<h2>Шаблоны обращений и претензий в БК</h2>
 <div class="card"><div class="c-body"><b>1. Требование о бессрочной блокировке счёта</b>
 <div class="tpl" id="txt1">Прошу на основании правил ответственной игры немедленно и бессрочно заблокировать мой игровой счёт (ID: [УКАЖИТЕ ID]) без возможности восстановления. Прошу подтвердить блокировку ответным письмом.</div>
-<button class="btn-cp" onclick="cp('txt1',this)">Скопировать текст</button></div></div>
+<div class="tpl-actions"><button type="button" class="btn-cp" onclick="cp('txt1',this)">Скопировать текст</button></div></div></div>
 
-<div class="card"><div class="c-body"><b>2. Претензия о задержке выплаты</b>
-<div class="tpl" id="txt2">Я, [ФИО], владелец счёта ID [УКАЖИТЕ ID], [ДАТА] оформил вывод на сумму [СУММА] руб. Срок обработки истёк. Требую в течение 3 рабочих дней провести выплату, иначе направлю жалобу в ЕРАИ и ФНС России.</div>
-<button class="btn-cp" onclick="cp('txt2',this)">Скопировать текст</button></div></div>
+<div class="card"><div class="c-body"><b>2. Претензия о задержке выплаты выигрыша</b>
+<div class="tpl" id="txt2">Я, владелец счёта ID [УКАЖИТЕ ID], [ДАТА] оформил вывод средств на сумму [СУММА] руб. Регламентный срок обработки заявки истёк. Требую в течение 3 рабочих дней провести выплату, иначе направлю официальную жалобу в ЕРАИ и ФНС России.</div>
+<div class="tpl-actions"><button type="button" class="btn-cp" onclick="cp('txt2',this)">Скопировать текст</button><button type="button" class="btn-sec" onclick="useTemplate('Задержка выплаты: ')">Подать жалобу по теме</button></div></div></div>
+
+<div class="card"><div class="c-body"><b>3. Жалоба на затянутую повторную верификацию</b>
+<div class="tpl" id="txt3">Я, владелец счёта ID [УКАЖИТЕ ID], предоставил все запрошенные документы [ДАТА]. Срок проверки необоснованно затягивается, доступ к выводу средств ограничен. Прошу сообщить конкретную дату завершения верификации или назначить видеоконференцию в ближайшие 48 часов.</div>
+<div class="tpl-actions"><button type="button" class="btn-cp" onclick="cp('txt3',this)">Скопировать текст</button><button type="button" class="btn-sec" onclick="useTemplate('Затянутая верификация: ')">Подать жалобу по теме</button></div></div></div>
+
+<div class="card"><div class="c-body"><b>4. Претензия по неверному расчёту ставки (возврат с кф. 1.0)</b>
+<div class="tpl" id="txt4">Прошу пересмотреть расчёт купона № [НОМЕР КУПОНА] от [ДАТА] на событие [МАТЧ]. Ставка была рассчитана возвратом с коэффициентом 1.0 без фактических оснований, предусмотренных правилами. Прошу предоставить официальное обоснование или рассчитать пари по фактическому исходу.</div>
+<div class="tpl-actions"><button type="button" class="btn-cp" onclick="cp('txt4',this)">Скопировать текст</button><button type="button" class="btn-sec" onclick="useTemplate('Неверный расчёт ставки (кф 1.0): ')">Подать жалобу по теме</button></div></div></div>
 </div>
 
 <div id="t4" class="tab">
-<h2>Куда жаловаться официально в РФ</h2>
-<div class="card"><div class="c-body"><b>1. ЕРАИ (Единый регулятор азартных игр)</b><p>Электронная приёмная на официальном сайте <b>erai.ru</b></p></div></div>
-<div class="card"><div class="c-body"><b>2. ФНС России</b><p>Контроль лицензий БК через сервис обращений на сайте <b>nalog.gov.ru</b></p></div></div>
-<div class="card"><div class="c-body"><b>3. Самозапрет через ЕЦУПИС</b><p>Полная блокировка доступа ко всем легальным БК через поддержку <b>1cupis.ru</b></p></div></div>
+<h2>Другие жалобы (официальные инстанции РФ)</h2>
+<div class="card"><div class="c-body"><b>1. ППК «ЕРАИ» (Единый регулятор азартных игр)</b><p style="margin-top:4px">Осуществляет государственный надзор за организацией азартных игр и целевыми отчислениями букмекеров.</p><a class="btn-sec" href="https://erai.ru" target="_blank" rel="noopener noreferrer">Открыть сайт ЕРАИ (erai.ru) ↗</a></div></div>
+<div class="card"><div class="c-body"><b>2. ФНС России (Федеральная налоговая служба)</b><p style="margin-top:4px">Контролирует соблюдение лицензионных требований букмекерскими конторами на территории РФ.</p><a class="btn-sec" href="https://nalog.gov.ru" target="_blank" rel="noopener noreferrer">Подать обращение в ФНС ↗</a></div></div>
+<div class="card"><div class="c-body"><b>3. Самоограничение через ЕДИНЫЙ ЦУПИС</b><p style="margin-top:4px">Настройка лимитов на депозиты или полная блокировка доступа ко всем легальным БК через сервис «Ответственная игра».</p><a class="btn-sec" href="https://1cupis.ru" target="_blank" rel="noopener noreferrer">Перейти в ЕДИНЫЙ ЦУПИС ↗</a></div></div>
+</div>
+
+<div id="t6" class="tab">
+<h2>Личный кабинет пользователя</h2>
+<div id="profileView" style="display:none">
+  <div class="card"><div class="c-body">
+    <p><b>Логин (имя на форуме):</b> <span id="profName"></span></p>
+    <p style="margin-bottom:14px"><b>Статус аккаунта:</b> <span id="profRole"></span></p>
+    <button type="button" class="btn-adm" style="background:#ef4444;color:#fff;padding:9px 16px;font-size:13px" onclick="logoutUser()">Выйти из аккаунта</button>
+  </div></div>
+</div>
+<div id="authView">
+  <div class="auth-switch">
+    <button type="button" class="auth-tab active" id="btnShowReg" onclick="switchAuthMode('reg')">Регистрация</button>
+    <button type="button" class="auth-tab" id="btnShowLog" onclick="switchAuthMode('log')">Вход по логину</button>
+  </div>
+  <div id="regBox">
+    <div class="fg"><label>Придумайте логин (ник на форуме):</label><input type="text" id="regLogin" autocomplete="off" placeholder="Например: Alex_Bet"></div>
+    <div class="fg"><label>Пароль (минимум 4 символа):</label><input type="password" id="regPass" autocomplete="new-password" placeholder="Придумайте пароль"></div>
+    <div class="fg">
+      <label>Код представителя БК (необязательно):</label>
+      <input type="text" id="regCode" autocomplete="off" placeholder="Оставьте пустым, если вы игрок">
+      <div class="hint">Заполняется только официальными представителями букмекерских контор.</div>
+    </div>
+    <button type="button" class="btn-go" id="regBtn" onclick="registerUser()">Создать аккаунт</button>
+  </div>
+  <div id="logBox" style="display:none">
+    <div class="fg"><label>Ваш логин:</label><input type="text" id="logLogin" autocomplete="off" placeholder="Введите ваш логин"></div>
+    <div class="fg"><label>Пароль:</label><input type="password" id="logPass" autocomplete="off" placeholder="Ваш пароль"></div>
+    <button type="button" class="btn-cp" style="width:100%;padding:12px;font-size:15px" id="logBtn" onclick="loginUser()">Войти</button>
+  </div>
+</div>
 </div>
 </main>
-
 <footer>
-<div>© 2026 БК-Контроль. Не является организатором и рекламой азартных игр. 18+</div>
-<div style="margin-top:12px" id="admBox">
-    <input type="password" id="admPassInput" placeholder="Пароль админа" style="width:140px;padding:6px;font-size:12px;display:inline-block">
-    <button onclick="loginAdmin()" style="padding:6px 12px;font-size:12px;background:#334155;color:#fff;border:none;border-radius:4px;cursor:pointer">Войти</button>
+<div>© 2026 БК-Контроль. Не является организатором и рекламой азартных игр. 18+ <span class="adm-trigger" onclick="toggleAdmForm()">*</span></div>
+<div style="margin-top:12px;display:none" id="admBox">
+    <input type="password" id="admPassInput" placeholder="Пароль админа" style="width:150px;padding:7px 10px;font-size:12px;display:inline-block;background:#fff" onkeydown="if(event.key==='Enter')loginAdmin()">
+    <button type="button" id="admLoginBtn" onclick="loginAdmin()" style="padding:7px 14px;font-size:12px;background:#1e293b;color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:600">Войти</button>
 </div>
-<div style="margin-top:10px;display:none" id="admOutBox">
-    <span style="color:#16a34a;font-weight:bold">Вы вошли как Админ</span>
-    <button onclick="logoutAdmin()" style="margin-left:8px;padding:4px 10px;font-size:12px;background:#ef4444;color:#fff;border:none;border-radius:4px;cursor:pointer">Выйти</button>
+<div style="margin-top:12px;display:none" id="admOutBox">
+    <span style="color:#16a34a;font-weight:700">Вы вошли как Админ</span>
+    <button type="button" onclick="logoutAdmin()" style="margin-left:8px;padding:5px 12px;font-size:12px;background:#ef4444;color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:600">Выйти</button>
 </div>
 </footer>
+
+<div class="img-modal" id="imgModal" onclick="closeImgModal()">
+  <button type="button" class="img-modal-close" onclick="closeImgModal()">×</button>
+  <img id="imgModalSrc" src="" alt="Просмотр скриншота" onclick="event.stopPropagation()">
+</div>
+<button type="button" class="scroll-top" id="scrollTopBtn" title="Наверх" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 <script>
 var DB_URL = "https://" + "bk-kontrol-default-rtdb" + ".firebaseio.com";
-var ADMIN_PASS = "ridson3322";
-var REP_CODE = "bk776";
+var BK_LIST = [
+    "Фонбет", "Винлайн", "Пари (PARI)", "Бетбум", "Лига Ставок", "Мелбет",
+    "Леон", "Марафон", "Олимпбет", "Тенниси", "Балтбет", "Зенит"
+];
+
+(function initBkSelects(){
+    var flt = document.getElementById("fltBk");
+    var frm = document.getElementById("fBk");
+    for(var i = 0; i < BK_LIST.length; i++){
+        var opt1 = document.createElement("option");
+        opt1.textContent = BK_LIST[i];
+        flt.appendChild(opt1);
+
+        var opt2 = document.createElement("option");
+        opt2.textContent = BK_LIST[i];
+        frm.appendChild(opt2);
+    }
+    var cntT5 = document.getElementById("cnt-t5");
+    if(cntT5) cntT5.innerText = BK_LIST.length;
+})();
+
 var isAdmin = localStorage.getItem("bk_admin") === "1";
+var curUser = null;
+try { curUser = JSON.parse(localStorage.getItem("bk_user") || "null"); } catch(e){ curUser = null; }
 var allData = {};
+try { allData = JSON.parse(localStorage.getItem("bk_cache") || "{}") || {}; } catch(e){ allData = {}; }
 var openComs = {};
 
+function saveCache(data){
+    try {
+        var slim = {};
+        var keys = Object.keys(data);
+        for(var i = 0; i < keys.length; i++){
+            var k = keys[i];
+            var item = Object.assign({}, data[k]);
+            if(item.screenshot && item.screenshot.length > 150000) delete item.screenshot;
+            slim[k] = item;
+        }
+        localStorage.setItem("bk_cache", JSON.stringify(slim));
+    } catch(e){}
+}
+
+async function hashPass(str){
+    var buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+    return Array.from(new Uint8Array(buf)).map(function(b){
+        return b.toString(16).padStart(2, "0");
+    }).join("");
+}
+
+function safeKey(str){
+    return String(str).trim().replace(/[.#$\[\]\/]/g, "_");
+}
+
+function updateUserUI(){
+    var pill = document.getElementById("headerUserPill");
+    var profView = document.getElementById("profileView");
+    var authView = document.getElementById("authView");
+    var cWarn = document.getElementById("complaintAuthWarn");
+    var cBox = document.getElementById("complaintBox");
+    var fNameView = document.getElementById("fNameView");
+
+    if(curUser){
+        var roleTag = curUser.repBk ? (' • ✓ ' + curUser.repBk) : '';
+        pill.innerText = '👤 ' + curUser.name + roleTag;
+        profView.style.display = 'block';
+        authView.style.display = 'none';
+        document.getElementById("profName").innerText = curUser.name;
+        document.getElementById("profRole").innerHTML = curUser.repBk
+            ? '<span style="color:#16a34a;font-weight:700">✓ Официальный представитель ' + esc(curUser.repBk) + '</span>'
+            : 'Игрок (пользователь)';
+        cWarn.style.display = 'none';
+        cBox.style.display = 'block';
+        fNameView.value = curUser.name + (curUser.repBk ? ' (Представитель ' + curUser.repBk + ')' : '');
+    } else if(isAdmin){
+        pill.innerText = '🛡️ Администратор';
+        profView.style.display = 'none';
+        authView.style.display = 'block';
+        cWarn.style.display = 'none';
+        cBox.style.display = 'block';
+        fNameView.value = 'Администратор';
+    } else {
+        pill.innerText = '👤 Войти / Регистрация';
+        profView.style.display = 'none';
+        authView.style.display = 'block';
+        cWarn.style.display = 'block';
+        cBox.style.display = 'none';
+    }
+}
+function switchAuthMode(mode){
+    document.getElementById("regBox").style.display = mode === "reg" ? "block" : "none";
+    document.getElementById("logBox").style.display = mode === "log" ? "block" : "none";
+    document.getElementById("btnShowReg").classList.toggle("active", mode === "reg");
+    document.getElementById("btnShowLog").classList.toggle("active", mode === "log");
+}
+
+function loginKey(login){
+    return login.toLowerCase().trim().replace(/[.#$\[\]\/]/g, "_");
+}
+
+async function registerUser(){
+    var login = document.getElementById("regLogin").value.trim();
+    var pass = document.getElementById("regPass").value.trim();
+    var code = document.getElementById("regCode").value.trim();
+
+    if(!login || !pass){ alert("Придумайте логин и пароль!"); return; }
+    if(login.length < 3){ alert("Логин должен быть не короче 3 символов!"); return; }
+    if(pass.length < 4){ alert("Пароль должен быть не короче 4 символов!"); return; }
+    var err = checkSpam(login);
+    if(err){ alert(err); return; }
+
+    var btn = document.getElementById("regBtn");
+    btn.disabled = true; btn.innerText = "Создание аккаунта...";
+
+    try {
+        var repBk = "";
+        if(code){
+            var cRes = await fetch(DB_URL + "/secrets/bkCodes/" + encodeURIComponent(safeKey(code)) + ".json");
+            var bkVal = await cRes.json();
+            if(!bkVal || typeof bkVal !== "string"){
+                alert("Неверный код представителя БК!");
+                btn.disabled = false; btn.innerText = "Создать аккаунт";
+                return;
+            }
+            repBk = bkVal;
+        }
+
+        var key = loginKey(login);
+        var check = await fetch(DB_URL + "/users/" + encodeURIComponent(key) + ".json");
+        var existing = await check.json();
+        if(existing){
+            alert("Этот логин уже занят! Выберите другой или войдите в аккаунт.");
+            btn.disabled = false; btn.innerText = "Создать аккаунт";
+            return;
+        }
+
+        var passHash = await hashPass(pass);
+        var userObj = { name: login, pass: passHash, repBk: repBk, created: getDateStr() };
+        await fetch(DB_URL + "/users/" + encodeURIComponent(key) + ".json", {
+            method: "PUT",
+            body: JSON.stringify(userObj)
+        });
+        curUser = { name: login, repBk: repBk };
+        localStorage.setItem("bk_user", JSON.stringify(curUser));
+        updateUserUI();
+        renderComplaints();
+        alert(repBk ? ("Аккаунт представителя «" + repBk + "» создан!") : "Регистрация завершена!");
+        showTab(null, "t1");
+    } catch(e){ alert("Ошибка сети при регистрации."); }
+    btn.disabled = false; btn.innerText = "Создать аккаунт";
+}
+
+async function loginUser(){
+    var login = document.getElementById("logLogin").value.trim();
+    var pass = document.getElementById("logPass").value.trim();
+    if(!login || !pass){ alert("Введите логин и пароль!"); return; }
+
+    var btn = document.getElementById("logBtn");
+    btn.disabled = true; btn.innerText = "Вход...";
+    var key = loginKey(login);
+    try {
+        var res = await fetch(DB_URL + "/users/" + encodeURIComponent(key) + ".json");
+        var data = await res.json();
+        var passHash = await hashPass(pass);
+        if(!data || (data.pass !== passHash && data.pass !== pass)){
+            alert("Неверный логин или пароль!");
+        } else {
+            curUser = { name: data.name, repBk: data.repBk || "" };
+            localStorage.setItem("bk_user", JSON.stringify(curUser));
+            updateUserUI();
+            renderComplaints();
+            showTab(null, "t1");
+        }
+    } catch(e){ alert("Ошибка сети при входе."); }
+    btn.disabled = false; btn.innerText = "Войти";
+}
+
+function logoutUser(){
+    curUser = null;
+    localStorage.removeItem("bk_user");
+    updateUserUI();
+    renderComplaints();
+}
+
+function toggleAdmForm(){
+    if(isAdmin) return;
+    var box = document.getElementById("admBox");
+    var isShown = box.style.display === "block";
+    box.style.display = isShown ? "none" : "block";
+    if(!isShown){
+        var inp = document.getElementById("admPassInput");
+        if(inp) inp.focus();
+    }
+}
+
 function checkAdmUI(){
-    document.getElementById("admBox").style.display = isAdmin ? "none" : "block";
+    document.getElementById("admBox").style.display = "none";
     document.getElementById("admOutBox").style.display = isAdmin ? "block" : "none";
+    updateUserUI();
 }
 checkAdmUI();
 
-function loginAdmin(){
-    if(document.getElementById("admPassInput").value === ADMIN_PASS){
-        isAdmin = true;
-        localStorage.setItem("bk_admin", "1");
-        checkAdmUI();
-        renderComplaints();
-    } else alert("Неверный пароль!");
+async function loginAdmin(){
+    var inp = document.getElementById("admPassInput");
+    var pass = inp.value.trim();
+    if(!pass){ alert("Введите пароль администратора!"); return; }
+
+    var btn = document.getElementById("admLoginBtn");
+    btn.disabled = true; btn.innerText = "...";
+    try {
+        var res = await fetch(DB_URL + "/secrets/admins/" + encodeURIComponent(safeKey(pass)) + ".json");
+        var ok = await res.json();
+        if(ok === true){
+            isAdmin = true;
+            localStorage.setItem("bk_admin", "1");
+            inp.value = "";
+            checkAdmUI();
+            renderComplaints();
+        } else {
+            alert("Неверный пароль!");
+        }
+    } catch(e){
+        alert("Ошибка сети при проверке доступа.");
+    }
+    btn.disabled = false; btn.innerText = "Войти";
 }
 
 function logoutAdmin(){
@@ -174,19 +563,33 @@ function logoutAdmin(){
     renderComplaints();
 }
 
-function showTab(e,id){
-    var t=document.getElementsByClassName('tab');
-    for(var i=0;i<t.length;i++)t[i].classList.remove('active');
-    var b=document.getElementsByClassName('tab-btn');
-    for(var i=0;i<b.length;i++)b[i].classList.remove('active');
-    document.getElementById(id).classList.add('active');
-    e.currentTarget.classList.add('active');
+function showTab(e, id, skipHash){
+    var t = document.getElementsByClassName('tab');
+    for(var i = 0; i < t.length; i++) t[i].classList.remove('active');
+    var b = document.getElementsByClassName('tab-btn');
+    for(var i = 0; i < b.length; i++) b[i].classList.remove('active');
+    var target = document.getElementById(id);
+    if(target) target.classList.add('active');
+    if(e && e.currentTarget) e.currentTarget.classList.add('active');
+    else {
+        var btn = document.getElementById('nav-' + id);
+        if(btn) btn.classList.add('active');
+    }
+    if(!skipHash){
+        history.replaceState(null, '', '#' + id);
+    }
+}
+function useTemplate(prefix){
+    showTab(null, 't2');
+    var area = document.getElementById('fText');
+    area.value = prefix;
+    area.focus();
 }
 
-function cp(id,btn){
+function cp(id, btn){
     navigator.clipboard.writeText(document.getElementById(id).innerText).then(function(){
-        btn.innerText='Скопировано!';
-        setTimeout(function(){btn.innerText='Скопировать текст';},2000);
+        btn.innerText = 'Скопировано!';
+        setTimeout(function(){ btn.innerText = 'Скопировать текст'; }, 2000);
     });
 }
 
@@ -203,7 +606,7 @@ function getDateStr(){
 function checkSpam(txt){
     var low = txt.toLowerCase();
     var bad = ["http://","https://","www.","t.me","казино","casino","1xbet","вулкан","пин ап","pin-up"];
-    for(var i=0; i<bad.length; i++){
+    for(var i = 0; i < bad.length; i++){
         if(low.indexOf(bad[i]) !== -1) return "Запрещены ссылки и упоминание нелегальных казино!";
     }
     var last = Number(localStorage.getItem("bk_last_post") || 0);
@@ -211,56 +614,235 @@ function checkSpam(txt){
     return "";
 }
 
-async function addComplaint(e){
-    e.preventDefault();
-    var u = document.getElementById("fName").value.trim();
+function onShotSelect(inp){
+    var clearBtn = document.getElementById("clearShotBtn");
+    var wrap = document.getElementById("shotPreviewWrap");
+    var img = document.getElementById("shotPreviewImg");
+    var file = inp && inp.files ? inp.files[0] : null;
+    if(file){
+        clearBtn.style.display = "inline-flex";
+        var reader = new FileReader();
+        reader.onload = function(ev){
+            img.src = ev.target.result;
+            wrap.style.display = "block";
+        };
+        reader.readAsDataURL(file);
+    } else {
+        clearShot();
+    }
+}
+
+function clearShot(){
+    var inp = document.getElementById("fShot");
+    var clearBtn = document.getElementById("clearShotBtn");
+    var wrap = document.getElementById("shotPreviewWrap");
+    var img = document.getElementById("shotPreviewImg");
+    if(inp) inp.value = "";
+    if(clearBtn) clearBtn.style.display = "none";
+    if(wrap) wrap.style.display = "none";
+    if(img) img.src = "";
+}
+
+function compressImage(file){
+    return new Promise(function(resolve){
+        if(!file){ resolve(""); return; }
+        var reader = new FileReader();
+        reader.onload = function(ev){
+            var img = new Image();
+            img.onload = function(){
+                var maxW = 900;
+                var w = img.width, h = img.height;
+                if(w > maxW){ h = Math.round(h * (maxW / w)); w = maxW; }
+                var canvas = document.createElement("canvas");
+                canvas.width = w; canvas.height = h;
+                var ctx = canvas.getContext("2d");
+                ctx.drawImage(img, 0, 0, w, h);
+                resolve(canvas.toDataURL("image/jpeg", 0.72));
+            };
+            img.onerror = function(){ resolve(""); };
+            img.src = ev.target.result;
+        };
+        reader.onerror = function(){ resolve(""); };
+        reader.readAsDataURL(file);
+    });
+}
+
+async function addComplaint(){
+    if(!curUser && !isAdmin){
+        alert("Для публикации жалобы необходимо войти в аккаунт!");
+        showTab(null, "t6");
+        return;
+    }
+    var authorName = curUser ? curUser.name : "Администратор";
+    var bk = document.getElementById("fBk").value;
+    var acc = document.getElementById("fAccount").value.trim();
+    var amt = document.getElementById("fAmount").value.trim().replace(/\D/g, '');
     var t = document.getElementById("fText").value.trim();
-    var err = checkSpam(u + " " + t);
+    var shotInput = document.getElementById("fShot");
+    var file = shotInput && shotInput.files ? shotInput.files[0] : null;
+
+    if(!bk || !acc || !amt || !t){
+        alert("Пожалуйста, заполните все обязательные поля (включая номер купона или ID в БК)!");
+        return;
+    }
+    var err = checkSpam(t);
     if(err){ alert(err); return; }
 
     var btn = document.getElementById("subBtn");
-    btn.disabled = true; btn.innerText = "Публикация...";
+    btn.disabled = true; btn.innerText = "Отправка на модерацию...";
+    var shotData = await compressImage(file);
+
     var item = {
-        user: u,
-        bk: document.getElementById("fBk").value,
-        amount: document.getElementById("fAmount").value,
+        user: authorName,
+        account: acc,
+        bk: bk,
+        amount: amt,
         text: t,
+        screenshot: shotData,
         date: getDateStr(),
         status: "wait",
-        verdict: ""
+        approved: isAdmin ? true : false,
+        verdict: "",
+        libelFlag: ""
     };
     try {
         await fetch(DB_URL + "/complaints.json", { method: "POST", body: JSON.stringify(item) });
         localStorage.setItem("bk_last_post", String(Date.now()));
-        e.target.reset();
-        alert("Жалоба опубликована!");
-        document.querySelector(".tab-btn").click();
+        document.getElementById("fBk").value = "";
+        document.getElementById("fAccount").value = "";
+        document.getElementById("fAmount").value = "";
+        document.getElementById("fText").value = "";
+        clearShot();
+        alert(isAdmin ? "Жалоба опубликована!" : "Жалоба отправлена на премодерацию! Она станет видна всем после проверки администратором.");
+        showTab(null, 't1');
         loadComplaints();
     } catch(er){ alert("Ошибка сети."); }
-    btn.disabled = false; btn.innerText = "Опубликовать жалобу";
+    btn.disabled = false; btn.innerText = "Отправить на модерацию";
 }
 
 async function addComment(e, id){
     e.preventDefault();
-    var u = e.target.querySelector(".c-user").value.trim();
-    var t = e.target.querySelector(".c-txt").value.trim();
-    var code = e.target.querySelector(".c-code").value.trim();
-    if(!u || !t) return;
-    var err = checkSpam(u + " " + t);
+    if(allData[id] && (allData[id].status === "ok" || allData[id].status === "no")){
+        alert("Обсуждение закрыто администратором.");
+        return;
+    }
+    if(!curUser && !isAdmin){
+        alert("Войдите или зарегистрируйтесь, чтобы оставлять комментарии!");
+        showTab(null, "t6");
+        return;
+    }
+    var inp = e.target.querySelector(".c-txt");
+    var t = inp.value.trim();
+    if(!t) return;
+    var err = checkSpam(t);
     if(err){ alert(err); return; }
 
+    var authorName = isAdmin ? "Администратор" : curUser.name;
     var role = "user";
-    if(isAdmin) role = "admin";
-    else if(code === REP_CODE) role = "rep";
+    var repBk = "";
+    if(isAdmin){
+        role = "admin";
+    } else if(curUser && curUser.repBk){
+        role = "rep";
+        repBk = curUser.repBk;
+    }
 
     openComs[id] = true;
     await fetch(DB_URL + "/complaints/" + id + "/comments.json", {
         method: "POST",
-        body: JSON.stringify({ author: u, text: t, date: getDateStr(), role: role })
+        body: JSON.stringify({ author: authorName, text: t, date: getDateStr(), role: role, repBk: repBk })
     });
     localStorage.setItem("bk_last_post", String(Date.now()));
     loadComplaints();
 }
+async function reportLibel(id){
+    var c = allData[id];
+    if(!c || !curUser || curUser.repBk !== c.bk) return;
+    var reason = prompt("Укажите причину обращения о клевете / нарушении закона по жалобе на «" + c.bk + "»:");
+    if(reason === null || !reason.trim()) return;
+    var msg = "Представитель " + curUser.repBk + " (" + curUser.name + ", " + getDateStr() + "): " + reason.trim();
+    await fetch(DB_URL + "/complaints/" + id + ".json", {
+        method: "PATCH",
+        body: JSON.stringify({ libelFlag: msg })
+    });
+    alert("Заявление о клевете передано администратору форума!");
+    loadComplaints();
+}
+
+async function clearLibel(id){
+    await fetch(DB_URL + "/complaints/" + id + ".json", {
+        method: "PATCH",
+        body: JSON.stringify({ libelFlag: "" })
+    });
+    loadComplaints();
+}
+
+async function approveComplaint(id){
+    await fetch(DB_URL + "/complaints/" + id + ".json", {
+        method: "PATCH",
+        body: JSON.stringify({ approved: true })
+    });
+    loadComplaints();
+}
+
+function toggleShot(id, btn){
+    var img = document.getElementById("shot-" + id);
+    if(!img) return;
+    var shown = img.style.display === "block";
+    img.style.display = shown ? "none" : "block";
+    btn.innerText = shown ? "📎 Показать скриншот" : "🔼 Скрыть скриншот";
+}
+
+function openImgModal(src){
+    if(!src) return;
+    document.getElementById("imgModalSrc").src = src;
+    document.getElementById("imgModal").style.display = "flex";
+}
+
+function closeImgModal(){
+    document.getElementById("imgModal").style.display = "none";
+    document.getElementById("imgModalSrc").src = "";
+}
+
+function shareComplaint(id, btn){
+    var url = location.href.split('#')[0] + '#c-' + id;
+    history.replaceState(null, '', '#c-' + id);
+    if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){
+            var old = btn.innerText;
+            btn.innerText = '✓ Скопировано';
+            setTimeout(function(){ btn.innerText = old; }, 2000);
+        });
+    } else {
+        prompt('Скопируйте ссылку на жалобу:', url);
+    }
+}
+
+function applyInitialHash(){
+    var h = location.hash;
+    if(!h) return;
+    if(h.indexOf('#c-') === 0){
+        checkHashHighlight();
+    } else if(/^#t[1-6]$/.test(h)){
+        showTab(null, h.substring(1), true);
+    }
+}
+
+function checkHashHighlight(){
+    if(!location.hash) return;
+    if(/^#t[1-6]$/.test(location.hash)){
+        showTab(null, location.hash.substring(1), true);
+        return;
+    }
+    if(location.hash.indexOf('#c-') !== 0) return;
+    var el = document.getElementById(location.hash.substring(1));
+    if(!el) return;
+    showTab(null, 't1', true);
+    el.classList.add('highlight');
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(function(){ el.classList.remove('highlight'); }, 3500);
+}
+
 function toggleCom(id){
     openComs[id] = !openComs[id];
     var box = document.getElementById("cbox-" + id);
@@ -268,7 +850,10 @@ function toggleCom(id){
     if(!box || !btn) return;
     box.style.display = openComs[id] ? "block" : "none";
     var cnt = btn.getAttribute("data-cnt");
-    btn.innerText = openComs[id] ? "Скрыть ответы (" + cnt + ") ▲" : "Ответы (" + cnt + ") ▼";
+    var lockMark = btn.getAttribute("data-closed") === "1" ? "🔒 " : "";
+    btn.innerHTML = openComs[id]
+        ? '<span>' + lockMark + 'Скрыть ответы (' + cnt + ')</span><span>▲</span>'
+        : '<span>' + lockMark + 'Ответы (' + cnt + ')</span><span>▼</span>';
 }
 
 async function setStatus(id, st){
@@ -292,11 +877,17 @@ async function delComplaint(id){
 async function loadComplaints(){
     try {
         var res = await fetch(DB_URL + "/complaints.json");
-        allData = (await res.json()) || {};
+        var fresh = (await res.json()) || {};
+        allData = fresh;
+        saveCache(fresh);
         renderComplaints();
         renderRating();
+        checkHashHighlight();
     } catch(e){
-        document.getElementById("complaintsList").innerHTML = "<p>Не удалось загрузить базу. Проверьте интернет.</p>";
+        if(!Object.keys(allData).length){
+            renderComplaints();
+            renderRating();
+        }
     }
 }
 
@@ -306,37 +897,101 @@ function renderComplaints(){
     var fSt = document.getElementById("fltSt").value;
     var keys = Object.keys(allData).reverse();
 
-    var tot = keys.length, okCnt = 0, waitCnt = 0;
-    for(var k=0; k<keys.length; k++){
-        if(allData[keys[k]].status === "ok") okCnt++;
-        if(allData[keys[k]].status === "wait") waitCnt++;
+    var tot = 0, okCnt = 0, waitCnt = 0, pendCnt = 0, libelCnt = 0;
+    for(var k = 0; k < keys.length; k++){
+        var item = allData[keys[k]];
+        var isApp = (item.approved !== false);
+        if(!isApp){
+            pendCnt++;
+            continue;
+        }
+        tot++;
+        if(item.status === "ok") okCnt++;
+        if(item.status === "wait") waitCnt++;
+        if(item.libelFlag) libelCnt++;
+    }
+
+    var navCnt1 = document.getElementById("cnt-t1");
+    if(navCnt1) navCnt1.innerText = tot;
+
+    var adminStats = "";
+    if(isAdmin){
+        if(pendCnt > 0) adminStats += '<span class="stat-pill" style="background:#f3e8ff;color:#6b21a8;border-color:#d8b4fe">⏳ На модерации: ' + pendCnt + '</span>';
+        if(libelCnt > 0) adminStats += '<span class="stat-pill" style="background:#fee2e2;color:#991b1b;border-color:#fca5a5">⚠️ Клевета: ' + libelCnt + '</span>';
     }
     document.getElementById("statsBar").innerHTML =
-        '<span class="stat-pill">Всего жалоб: ' + tot + '</span>' +
-        '<span class="stat-pill" style="background:#dcfce7;color:#166534">Решено: ' + okCnt + '</span>' +
-        '<span class="stat-pill" style="background:#fef3c7;color:#92400e">На проверке: ' + waitCnt + '</span>';
-
+        '<span class="stat-pill">Опубликовано: ' + tot + '</span>' +
+        '<span class="stat-pill" style="background:#dcfce7;color:#166534;border-color:#bbf7d0">Решено: ' + okCnt + '</span>' +
+        '<span class="stat-pill" style="background:#fef3c7;color:#92400e;border-color:#fde68a">На проверке: ' + waitCnt + '</span>' +
+        adminStats;
     var html = "";
-    for(var i=0; i<keys.length; i++){
+    for(var i = 0; i < keys.length; i++){
         var id = keys[i];
         var c = allData[id];
+        var isApproved = (c.approved !== false);
+        var isAuthor = !!(curUser && curUser.name === c.user);
+
+        if(!isApproved && !isAdmin && !isAuthor) continue;
         if(fBk !== "all" && c.bk !== fBk) continue;
         if(fSt !== "all" && c.status !== fSt) continue;
 
-        var badge = '<span class="badge wait">На проверке</span>';
-        if(c.status === "ok") badge = '<span class="badge ok">Решено</span>';
-        if(c.status === "no") badge = '<span class="badge no">Отказано</span>';
+        var isClosed = (c.status === "ok" || c.status === "no");
+        var isTargetRep = !!(curUser && curUser.repBk && curUser.repBk === c.bk);
+        var canSeeSecret = isAdmin || isTargetRep;
+
+        var stClass = isApproved ? "st-wait" : "st-pend";
+        var badge = isApproved
+            ? '<span class="badge wait">На проверке</span>'
+            : '<span class="badge pend">⏳ На премодерации</span>';
+        if(c.status === "ok"){
+            stClass = isApproved ? "st-ok" : "st-pend";
+            badge = '<span class="badge ok">🔒 Решено</span>';
+        }
+        if(c.status === "no"){
+            stClass = isApproved ? "st-no" : "st-pend";
+            badge = '<span class="badge no">🔒 Отказано</span>';
+        }
+
+        var pendHtml = !isApproved
+            ? '<div class="pend-banner">⏳ Эта жалоба находится на премодерации и пока не видна другим пользователям.</div>'
+            : '';
+
+        var secretHtml = (canSeeSecret && c.account)
+            ? '<div class="adm-secret">🔒 <b>Купон / ID счёта (видно только админу и представителю ' + esc(c.bk) + '):</b> ' + esc(c.account) + '</div>'
+            : '';
+
+        var libelHtml = "";
+        if(c.libelFlag && (isAdmin || isTargetRep)){
+            libelHtml = '<div class="libel-box">⚠️ <b>Заявление о клевете / нарушении закона:</b> ' + esc(c.libelFlag) +
+                (isAdmin ? ' <button type="button" class="btn-adm" style="background:#dc2626;color:#fff;margin-left:8px" onclick="clearLibel(\'' + id + '\')">Снять метку</button>' : '') +
+                '</div>';
+        }
+
+        var libelBtnHtml = (isTargetRep && isApproved)
+            ? '<button type="button" class="libel-btn" onclick="reportLibel(\'' + id + '\')">⚠️ Сообщить о клевете</button>'
+            : '';
+
+        var shotHtml = "";
+        if(c.screenshot){
+            shotHtml = '<div class="shot-box">' +
+                '<button type="button" class="share-btn" onclick="toggleShot(\'' + id + '\',this)">📎 Показать скриншот</button>' +
+                '<img id="shot-' + id + '" class="shot-img" src="' + c.screenshot + '" alt="Скриншот" onclick="openImgModal(this.src)">' +
+                '</div>';
+        }
 
         var verdictHtml = c.verdict ? '<div class="reply"><b>Вердикт администрации:</b> ' + esc(c.verdict) + '</div>' : '';
-
         var admHtml = '';
         if(isAdmin){
+            var approveBtn = !isApproved
+                ? '<button type="button" class="btn-adm" style="background:#9333ea;color:#fff" onclick="approveComplaint(\'' + id + '\')">✓ Одобрить</button>'
+                : '';
             admHtml = '<div class="admin-bar">' +
-                '<button class="btn-adm" style="background:#22c55e;color:#fff" onclick="setStatus(\'' + id + '\',\'ok\')">Решено</button>' +
-                '<button class="btn-adm" style="background:#ef4444;color:#fff" onclick="setStatus(\'' + id + '\',\'no\')">Отказано</button>' +
-                '<button class="btn-adm" style="background:#eab308;color:#000" onclick="setStatus(\'' + id + '\',\'wait\')">На проверке</button>' +
-                '<button class="btn-adm" style="background:#3b82f6;color:#fff" onclick="setVerdict(\'' + id + '\')">Итог</button>' +
-                '<button class="btn-adm" style="background:#64748b;color:#fff" onclick="delComplaint(\'' + id + '\')">Удалить</button>' +
+                approveBtn +
+                '<button type="button" class="btn-adm" style="background:#22c55e;color:#fff" onclick="setStatus(\'' + id + '\',\'ok\')">Решено</button>' +
+                '<button type="button" class="btn-adm" style="background:#ef4444;color:#fff" onclick="setStatus(\'' + id + '\',\'no\')">Отказано</button>' +
+                '<button type="button" class="btn-adm" style="background:#eab308;color:#000" onclick="setStatus(\'' + id + '\',\'wait\')">На проверке</button>' +
+                '<button type="button" class="btn-adm" style="background:#3b82f6;color:#fff" onclick="setVerdict(\'' + id + '\')">Итог</button>' +
+                '<button type="button" class="btn-adm" style="background:#64748b;color:#fff" onclick="delComplaint(\'' + id + '\')">Удалить</button>' +
             '</div>';
         }
 
@@ -344,66 +999,114 @@ function renderComplaints(){
         var cnt = cList.length;
         var isOpen = !!openComs[id];
         var comHtml = "";
-        for(var j=0; j<cnt; j++){
+        for(var j = 0; j < cnt; j++){
             var cm = cList[j];
             var styleBox = "";
             var badgeRole = "";
             if(cm.role === "rep"){
-                styleBox = 'style="background:#f0fdf4;border-color:#22c55e"';
-                badgeRole = ' <span style="background:#16a34a;color:#fff;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:bold">Представитель БК</span>';
+                var repTitle = cm.repBk ? ('✓ Представитель ' + esc(cm.repBk)) : '✓ Представитель БК';
+                styleBox = 'style="background:#f0fdf4;border-color:#86efac"';
+                badgeRole = '<span style="background:#16a34a;color:#fff;padding:2px 8px;border-radius:4px;font-size:10.5px;font-weight:700">' + repTitle + '</span>';
             } else if(cm.role === "admin"){
-                styleBox = 'style="background:#eff6ff;border-color:#2563eb"';
-                badgeRole = ' <span style="background:#2563eb;color:#fff;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:bold">Админ</span>';
+                styleBox = 'style="background:#eff6ff;border-color:#93c5fd"';
+                badgeRole = '<span style="background:#2563eb;color:#fff;padding:2px 8px;border-radius:4px;font-size:10.5px;font-weight:700">🛡️ Админ</span>';
             }
-            comHtml += '<div class="comment-item" ' + styleBox + '><div class="comment-meta"><b>' + esc(cm.author) + '</b>' + badgeRole + ' • ' + esc(cm.date) + '</div>' + esc(cm.text) + '</div>';
+            comHtml += '<div class="comment-item" ' + styleBox + '><div class="comment-meta"><b>' + esc(cm.author) + '</b> ' + badgeRole + ' • ' + esc(cm.date) + '</div>' + esc(cm.text) + '</div>';
         }
 
-        var btnTxt = isOpen ? "Скрыть ответы (" + cnt + ") ▲" : "Ответы (" + cnt + ") ▼";
+        var replyAreaHtml = "";
+        if(isClosed){
+            replyAreaHtml = '<div class="closed-note">🔒 Обсуждение закрыто — статус жалобы «' + (c.status === "ok" ? "Решено" : "Отказано") + '».</div>';
+        } else if(!curUser && !isAdmin){
+            replyAreaHtml = '<div class="closed-note">Чтобы оставить комментарий от своего имени, <a href="javascript:void(0)" onclick="showTab(null,\'t6\')" style="color:#2563eb;font-weight:700">войдите или зарегистрируйтесь</a>.</div>';
+        } else {
+            var senderLabel = isAdmin ? "Администратор" : (curUser.name + (curUser.repBk ? (" (✓ Представитель " + curUser.repBk + ")") : ""));
+            replyAreaHtml = '<form class="c-form" onsubmit="addComment(event,\'' + id + '\')">' +
+                '<input type="text" class="c-txt" autocomplete="off" placeholder="Написать комментарий от имени ' + esc(senderLabel) + '..." required>' +
+                '<button type="submit" class="btn-sm">Отправить</button>' +
+              '</form>';
+        }
+
+        var lockMark = isClosed ? "🔒 " : "";
+        var btnInner = isOpen
+            ? '<span>' + lockMark + 'Скрыть ответы (' + cnt + ')</span><span>▲</span>'
+            : '<span>' + lockMark + 'Ответы (' + cnt + ')</span><span>▼</span>';
         var boxDisp = isOpen ? "block" : "none";
 
-        html += '<div class="card">' + admHtml +
-            '<div class="c-top"><strong>' + esc(c.bk) + ' — Спор на ' + esc(c.amount) + ' ₽</strong>' + badge + '</div>' +
+        html += '<div class="card ' + stClass + '" id="c-' + id + '">' + admHtml +
+            '<div class="c-top"><div class="c-top-left"><strong>' + esc(c.bk) + '</strong><span class="amount-tag">' + esc(c.amount) + ' ₽</span></div><div class="c-top-right">' + libelBtnHtml + '<button type="button" class="share-btn" onclick="shareComplaint(\'' + id + '\',this)">🔗 Ссылка</button>' + badge + '</div></div>' +
             '<div class="c-meta">Автор: <b>' + esc(c.user) + '</b> • ' + esc(c.date) + '</div>' +
-            '<div class="c-body">' + esc(c.text) + verdictHtml + '</div>' +
-            '<button class="c-toggle" id="cbtn-' + id + '" data-cnt="' + cnt + '" onclick="toggleCom(\'' + id + '\')">' + btnTxt + '</button>' +
-            '<div class="comments-box" id="cbox-' + id + '" style="display:' + boxDisp + '">' + comHtml +
-            '<form class="c-form" onsubmit="addComment(event,\'' + id + '\')">' +
-            '<input type="text" class="c-user" placeholder="Ваше имя" style="flex:1;min-width:100px" required>' +
-            '<input type="text" class="c-txt" placeholder="Написать комментарий..." style="flex:2;min-width:150px" required>' +
-            '<input type="password" class="c-code" placeholder="Код БК" style="width:95px">' +
-            '<button type="submit" class="btn-sm">Ответить</button>' +
-            '</form></div></div>';
+            '<div class="c-body">' + pendHtml + secretHtml + libelHtml + esc(c.text) + shotHtml + verdictHtml + '</div>' +
+            '<button type="button" class="c-toggle" id="cbtn-' + id + '" data-cnt="' + cnt + '" data-closed="' + (isClosed ? "1" : "0") + '" onclick="toggleCom(\'' + id + '\')">' + btnInner + '</button>' +
+            '<div class="comments-box" id="cbox-' + id + '" style="display:' + boxDisp + '">' + comHtml + replyAreaHtml + '</div></div>';
     }
-    box.innerHTML = html || "<p>Жалоб по выбранному фильтру пока нет.</p>";
+
+    if(!html){
+        html = '<div class="empty-state">' +
+            '<div class="empty-state-icon">📋</div>' +
+            '<h3>Обращений пока нет</h3>' +
+            '<p>По выбранным фильтрам жалоб не найдено. Если у вас возник спор с легальным букмекером РФ, вы можете оставить обращение первым.</p>' +
+            '<button type="button" class="btn-cp" onclick="showTab(null,\'t2\')">Подать жалобу</button>' +
+        '</div>';
+    }
+    box.innerHTML = html;
 }
 
 function renderRating(){
     var rBox = document.getElementById("ratingBox");
     var stats = {};
+    for(var b = 0; b < BK_LIST.length; b++){
+        stats[BK_LIST[b]] = { total: 0, ok: 0 };
+    }
     var keys = Object.keys(allData);
-    for(var i=0; i<keys.length; i++){
+    for(var i = 0; i < keys.length; i++){
         var c = allData[keys[i]];
+        if(c.approved === false) continue;
         if(!stats[c.bk]) stats[c.bk] = { total: 0, ok: 0 };
         stats[c.bk].total++;
         if(c.status === "ok") stats[c.bk].ok++;
     }
     var bks = Object.keys(stats);
-    if(!bks.length){
-        rBox.innerHTML = "<p style='padding:14px'>Статистика появится после первых жалоб.</p>";
-        return;
-    }
-    bks.sort(function(a,b){ return stats[b].ok - stats[a].ok; });
+    bks.sort(function(a, b){
+        var pctA = stats[a].total ? (stats[a].ok / stats[a].total) : -1;
+        var pctB = stats[b].total ? (stats[b].ok / stats[b].total) : -1;
+        if(pctB !== pctA) return pctB - pctA;
+        return stats[b].ok - stats[a].ok;
+    });
+
+    var cntT5 = document.getElementById("cnt-t5");
+    if(cntT5) cntT5.innerText = bks.length;
+
     var h = "";
-    for(var j=0; j<bks.length; j++){
+    for(var j = 0; j < bks.length; j++){
         var name = bks[j];
         var s = stats[name];
-        var pct = Math.round((s.ok / s.total) * 100);
-        h += '<div class="r-row"><div><b>' + (j+1) + '. ' + esc(name) + '</b><div style="font-size:12px;color:#64748b">Жалоб: ' + s.total + ' • Решено: ' + s.ok + '</div></div><span class="badge ok">' + pct + '% решено</span></div>';
+        var hasData = s.total > 0;
+        var pct = hasData ? Math.round((s.ok / s.total) * 100) : 0;
+        var badgeHtml = hasData
+            ? '<span class="badge ok">' + pct + '% решено</span>'
+            : '<span class="badge neutral">Нет жалоб</span>';
+        h += '<div class="r-row"><div class="r-info"><b>' + (j + 1) + '. ' + esc(name) + '</b><div style="font-size:12px;color:#64748b">Жалоб: ' + s.total + ' • Решено: ' + s.ok + '</div><div class="r-bar"><div class="r-bar-fill" style="width:' + pct + '%"></div></div></div>' + badgeHtml + '</div>';
     }
     rBox.innerHTML = h;
 }
 
+window.addEventListener('scroll', function(){
+    var btn = document.getElementById('scrollTopBtn');
+    if(btn) btn.style.display = window.scrollY > 320 ? 'block' : 'none';
+});
+document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') closeImgModal();
+});
+window.addEventListener('hashchange', checkHashHighlight);
+
+renderComplaints();
+renderRating();
+applyInitialHash();
 loadComplaints();
 </script>
 </body>
 </html>
+
+
+

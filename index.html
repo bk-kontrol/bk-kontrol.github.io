@@ -315,6 +315,14 @@ footer{text-align:center;padding:24px 16px;font-size:12px;color:var(--muted)}
 </main>
 <footer>
 <div>© 2026 БК-Контроль. Не является организатором и рекламой азартных игр. 18+ <span class="adm-trigger" onclick="toggleAdmForm()">*</span></div>
+<div style="margin-bottom:14px;line-height:1.8">
+  <b>Помощь игрокам:</b>
+  <a href="zaderzhka-vyplaty.html">Задержка выплаты БК</a> •
+  <a href="blokirovka-scheta.html">Блокировка и верификация счёта</a> •
+  <a href="vozvrat-stavki.html">Возврат ставки (кф 1.0)</a> •
+  <a href="fonbet.html">Жалобы на Фонбет</a> •
+  <a href="winline.html">Жалобы на Винлайн</a>
+</div>  
 <div style="margin-top:12px;display:none" id="admBox">
     <input type="password" id="admPassInput" placeholder="Пароль админа" style="width:150px;padding:7px 10px;font-size:12px;display:inline-block;background:#fff" onkeydown="if(event.key==='Enter')loginAdmin()">
     <button type="button" id="admLoginBtn" onclick="loginAdmin()" style="padding:7px 14px;font-size:12px;background:#1e293b;color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:600">Войти</button>
@@ -821,6 +829,12 @@ function shareComplaint(id, btn){
 }
 
 function applyInitialHash(){
+    var params = new URLSearchParams(location.search);
+    var bkParam = params.get('bk');
+    if(bkParam){
+        var sel = document.getElementById('fBk');
+        if(sel) sel.value = bkParam;
+    }
     var h = location.hash;
     if(!h) return;
     if(h.indexOf('#c-') === 0){
